@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hungry Hub | Visual Archives</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-page="gallery">
+    <div id="scroll-progress" class="scroll-progress"></div>
+    <canvas id="ambient-canvas"></canvas>
+
+    <header class="main-header" id="main-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">HUNGRY<span>HUB</span></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+                <li><a href="booking.html" class="nav-link">Reservation</a></li>
+                <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="cart.html" class="nav-link id-cart-nav"><i class="fas fa-shopping-bag"></i><span class="cart-badge" id="cart-badge">0</span></a></li>
+            </ul>
+            <div class="burger" id="burger-menu"><div class="line1"></div><div class="line2"></div><div class="line3"></div></div>
+        </nav>
+    </header>
+
+    <section class="internal-hero" style="background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1200&q=80');">
+        <h1>Moments Framed In Gold</h1>
+        <p>A structural look into our modern design environments and workflows</p>
+    </section>
+
+    <section class="gallery-controls container js-reveal">
+        <div class="filter-btn-group" id="gallery-filter-group">
+            <button class="filter-btn active" data-gcat="all">Complete Archive</button>
+            <button class="filter-btn" data-gcat="dishes">Plating Presentation</button>
+            <button class="filter-btn" data-gcat="interior">The Vault Room</button>
+            <button class="filter-btn" data-gcat="kitchen">Kitchen Operations</button>
+        </div>
+    </section>
+
+    <section class="gallery-masonry-section container">
+        <div class="masonry-grid" id="masonry-grid-target"></div>
+    </section>
+
+    <div class="modal-overlay" id="lightbox-modal">
+        <div class="modal-content lightbox-content">
+            <button class="modal-close-btn" id="lightbox-close-btn">&times;</button>
+            <img id="lightbox-img-element" src="" alt="Expanded View Asset">
+            <p id="lightbox-caption" style="margin-top:15px; color:var(--primary-color); font-weight:600;"></p>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Hungry Hub. Engineered with premium Vanilla JavaScript specifications. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

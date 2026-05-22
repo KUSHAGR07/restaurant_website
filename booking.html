@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hungry Hub | Secure Seating</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-page="booking">
+    <div id="scroll-progress" class="scroll-progress"></div>
+    <div id="notification-container" class="notification-container"></div>
+    <canvas id="ambient-canvas"></canvas>
+
+    <header class="main-header" id="main-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">HUNGRY<span>HUB</span></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="booking.html" class="nav-link active">Reservation</a></li>
+                <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="cart.html" class="nav-link id-cart-nav"><i class="fas fa-shopping-bag"></i><span class="cart-badge" id="cart-badge">0</span></a></li>
+            </ul>
+            <div class="burger" id="burger-menu"><div class="line1"></div><div class="line2"></div><div class="line3"></div></div>
+        </nav>
+    </header>
+
+    <section class="internal-hero" style="background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80');">
+        <h1>Secure Seating</h1>
+        <p>Real-time floor layout configurations directly sync with online table management allocations.</p>
+    </section>
+
+    <section class="booking-section container js-reveal">
+        <div class="booking-layout-wrapper">
+            <form id="realtime-booking-form" class="glass-card modern-form" novalidate>
+                <div class="form-row">
+                    <div class="input-container">
+                        <label for="book-name">Full Name</label>
+                        <input type="text" id="book-name" class="animated-input" placeholder="Alexander Mercer">
+                        <span class="validation-msg" id="msg-book-name">Name must exceed 3 letters</span>
+                    </div>
+                    <div class="input-container">
+                        <label for="book-email">Email Address</label>
+                        <input type="email" id="book-email" class="animated-input" placeholder="alex@domain.com">
+                        <span class="validation-msg" id="msg-book-email">Valid standard email required</span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="input-container">
+                        <label for="book-phone">Phone Number</label>
+                        <input type="tel" id="book-phone" class="animated-input" placeholder="(555) 234-5678">
+                        <span class="validation-msg" id="msg-book-phone">Provide valid digits</span>
+                    </div>
+                    <div class="input-container">
+                        <label for="book-guests">Guest Allocation</label>
+                        <input type="number" id="book-guests" class="animated-input" min="1" max="20" value="2">
+                        <span class="validation-msg" id="msg-book-guests">Bound ranges from 1 to 20</span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="input-container">
+                        <label for="book-date">Reservation Date</label>
+                        <input type="date" id="book-date" class="animated-input">
+                        <span class="validation-msg" id="msg-book-date">Future configurations only</span>
+                    </div>
+                    <div class="input-container">
+                        <label for="book-time">Allocation Time Slot</label>
+                        <select id="book-time" class="animated-input">
+                            <option value="">Select Target Slot</option>
+                            <option value="17:00">5:00 PM (Early Dinner)</option>
+                            <option value="19:00">7:00 PM (Prime Slot)</option>
+                            <option value="21:00">9:00 PM (Late Seating)</option>
+                        </select>
+                        <span class="validation-msg" id="msg-book-time">Must select an option</span>
+                    </div>
+                </div>
+                <div class="input-container">
+                    <label for="book-requests">Special Requests / Structural Notes</label>
+                    <textarea id="book-requests" class="animated-input" rows="4" placeholder="Allergies, high-chairs, cellar allocations..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full ripple-trigger">Commit Seating Request</button>
+            </form>
+
+            <div class="booking-summary-panel glass-card" id="booking-summary-target">
+                <h3>Reservation Metrics</h3>
+                <hr style="border-color:var(--border-color); margin:15px 0;">
+                <p>Begin constructing input fields to see real-time verification calculations update in this workspace.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="booking-success-modal">
+        <div class="modal-content glass-card alert-modal-card">
+            <i class="fas fa-check-circle success-badge"></i>
+            <h2>Table Allocated Successfully</h2>
+            <p>Our concierge service layer has locked your table request profile configuration.</p>
+            <div class="receipt-zone" id="receipt-zone-target"></div>
+            <button class="btn btn-primary" id="booking-modal-close">Acknowledge</button>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Hungry Hub. Engineered with premium Vanilla JavaScript specifications. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

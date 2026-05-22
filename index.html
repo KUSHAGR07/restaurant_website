@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hungry Hub | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-page="home">
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <h2>HUNGRY<span>HUB</span></h2>
+        </div>
+    </div>
+    <div id="scroll-progress" class="scroll-progress"></div>
+    <div id="notification-container" class="notification-container"></div>
+    <canvas id="ambient-canvas"></canvas>
+
+    <header class="main-header" id="main-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">HUNGRY<span>HUB</span></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="booking.html" class="nav-link">Reservation</a></li>
+                <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="cart.html" class="nav-link id-cart-nav"><i class="fas fa-shopping-bag"></i><span class="cart-badge" id="cart-badge">0</span></a></li>
+            </ul>
+            <div class="burger" id="burger-menu">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero js-reveal" id="hero">
+        <div class="hero-bg-carousel" id="hero-carousel"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 id="hero-title">Welcome to <span class="text-glow">Hungry Hub</span></h1>
+            <h2 id="typing-target"></h2>
+            <p>Experience an immutable evolution of taste, premium atmosphere, and exceptional culinary art built by technical parameters.</p>
+            <div class="hero-actions">
+                <a href="menu.html" class="btn btn-primary ripple-trigger">Explore Menu</a>
+                <a href="booking.html" class="btn btn-outline ripple-trigger">Book A Table</a>
+            </div>
+        </div>
+        <div class="floating-badge" id="floating-badge">
+            <i class="fas fa-award"></i>
+            <span>Michelin Star 2026 Excellence</span>
+        </div>
+    </section>
+
+    <section class="counters-section js-reveal">
+        <div class="counters-container container">
+            <div class="counter-box">
+                <h3 class="counter" data-target="15">0</h3>
+                <p>Signature Master Chefs</p>
+            </div>
+            <div class="counter-box">
+                <h3 class="counter" data-target="15000">0</h3>
+                <p>Happy Patrons Served</p>
+            </div>
+            <div class="counter-box">
+                <h3 class="counter" data-target="50">0</h3>
+                <p>Premium Wine Cellars</p>
+            </div>
+            <div class="counter-box">
+                <h3 class="counter" data-target="3">0</h3>
+                <p>Michelin Accolades</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-section container js-reveal">
+        <div class="section-title">
+            <h2>Chef's Choice <span class="accent-text">Masterworks</span></h2>
+            <p>A handpicked glimpse into our premium seasonal menu concepts</p>
+        </div>
+        <div class="menu-grid" id="featured-grid-target"></div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div>
+                <h3>HUNGRY<span>HUB</span></h3>
+                <p>Setting modern high-fidelity benchmarks for upscale digital restaurant interface execution paradigms since 2022.</p>
+            </div>
+            <div>
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="menu.html">Menu Page</a></li>
+                    <li><a href="booking.html">Seat Allocations</a></li>
+                    <li><a href="about.html">Our History</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Hours</h4>
+                <p>Mon - Fri: 4:00 PM - 11:00 PM</p>
+                <p>Sat - Sun: 1:00 PM - Midnight</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Hungry Hub. Engineered with premium Vanilla JavaScript specifications. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

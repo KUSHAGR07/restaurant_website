@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hungry Hub | Culinary Anthology</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-page="menu">
+    <div id="scroll-progress" class="scroll-progress"></div>
+    <div id="notification-container" class="notification-container"></div>
+    <canvas id="ambient-canvas"></canvas>
+
+    <header class="main-header" id="main-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">HUNGRY<span>HUB</span></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="menu.html" class="nav-link active">Menu</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="booking.html" class="nav-link">Reservation</a></li>
+                <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="cart.html" class="nav-link id-cart-nav"><i class="fas fa-shopping-bag"></i><span class="cart-badge" id="cart-badge">0</span></a></li>
+            </ul>
+            <div class="burger" id="burger-menu">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="internal-hero" style="background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80');">
+        <h1>The Culinary Anthology</h1>
+        <p>Curated culinary operations built around native farm infrastructure variables.</p>
+    </section>
+
+    <section class="menu-control-panel container js-reveal">
+        <div class="search-sort-row">
+            <div class="search-box-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="menu-search-input" placeholder="Search dish matrix...">
+            </div>
+            <div class="sort-box-wrapper">
+                <i class="fas fa-sort"></i>
+                <select id="menu-sort-select">
+                    <option value="default">Default Sort Order</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating-high">Highest Rated First</option>
+                </select>
+            </div>
+        </div>
+        <div class="filter-btn-group" id="filter-btn-group">
+            <button class="filter-btn active" data-category="all">All Ecosystems</button>
+            <button class="filter-btn" data-category="starters">Starters</button>
+            <button class="filter-btn" data-category="mains">Main Courses</button>
+            <button class="filter-btn" data-category="desserts">Desserts</button>
+            <button class="filter-btn" data-category="wine">Wine Cellar</button>
+        </div>
+    </section>
+
+    <section class="menu-catalog-section container">
+        <div class="menu-grid" id="catalog-grid-target"></div>
+    </section>
+
+    <div class="modal-overlay" id="preview-modal">
+        <div class="modal-content glass-card preview-modal-card">
+            <button class="modal-close-btn" id="preview-close-btn">&times;</button>
+            <div class="preview-modal-body" id="preview-modal-body-target"></div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Hungry Hub. Engineered with premium Vanilla JavaScript specifications. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

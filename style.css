@@ -1,0 +1,380 @@
+/* ==========================================================================
+   DESIGN VARIABLES AND CORE ROOT INFRASTRUCTURE
+   ========================================================================== */
+:root {
+    --bg-deep: #050505;
+    --bg-surface: #0f0f12;
+    --primary-color: #ff6b00;
+    --primary-hover: #e05e00;
+    --gold-accent: #d4af37;
+    --text-primary: #f5f5fa;
+    --text-muted: #a0a0aa;
+    --border-color: #222226;
+    --glass-bg: rgba(15, 15, 18, 0.7);
+    --glass-border: rgba(255, 107, 0, 0.15);
+    --font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --speed-fast: 0.2s;
+    --speed-normal: 0.4s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#ambient-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   UI HARDWARE: INTERACTIVE TOAST POPUPS & SYSTEMS
+   ========================================================================== */
+.loading-screen {
+    position: fixed;
+    top:0; left:0; width:100vw; height:100vh;
+    background-color: var(--bg-deep);
+    z-index: 10000;
+    display: flex;
+    align-items: center; justify-content: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+.loader-content { text-align: center; }
+.spinner {
+    width: 50px; height: 50px;
+    border: 3px solid rgba(255,107,0,0.1);
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+.scroll-progress {
+    position: fixed; top:0; left:0; height:3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--gold-accent));
+    width: 0%; z-index: 1001; pointer-events: none;
+}
+.notification-container {
+    position: fixed; top: 90px; right: 20px;
+    z-index: 9999; display: flex; flex-direction: column; gap: 10px;
+}
+.toast {
+    background: var(--bg-surface); border-left: 4px solid var(--primary-color);
+    padding: 15px 25px; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex; align-items: center; gap: 12px; min-width: 280px;
+    transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ==========================================================================
+   GLASSMORPHISM ARCHITECTURE STRUCTURES
+   ========================================================================== */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   NAVIGATION INFRASTRUCTURE
+   ========================================================================== */
+.main-header {
+    position: fixed; top:0; left:0; width:100%; height:80px;
+    background: rgba(5,5,5,0.8); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-color); z-index: 1000;
+    transition: height var(--speed-normal), background var(--speed-normal);
+}
+.navbar {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 100%; padding: 0 5%;
+}
+.logo { font-size: 1.6rem; font-weight: 900; text-decoration: none; color: #fff; letter-spacing: 1px; }
+.logo span { color: var(--primary-color); }
+.nav-links { display: flex; list-style: none; gap: 25px; align-items: center; }
+.nav-link {
+    text-decoration: none; color: var(--text-muted); font-weight: 500;
+    font-size: 0.95rem; transition: color var(--speed-fast); position: relative;
+}
+.nav-link:hover, .nav-link.active { color: var(--primary-color); }
+.cart-badge {
+    background: var(--primary-color); color: #fff; font-size: 0.7rem;
+    padding: 2px 6px; border-radius: 10px; position: absolute; top: -10px; right: -12px;
+}
+.burger { display: none; cursor: pointer; }
+.burger div { width: 25px; height: 2px; background-color: #fff; margin: 5px; transition: all 0.3s ease; }
+
+/* ==========================================================================
+   HERO CORE ELEMENTS & TYPING SUITES
+   ========================================================================== */
+.hero {
+    height: 100vh; display: flex; align-items: center; padding: 0 8%;
+    position: relative; overflow: hidden; justify-content: flex-start;
+}
+.hero-bg-carousel {
+    position: absolute; top:0; left:0; width:100%; height:100%; z-index:-2;
+    background-size: cover; background-position: center; transition: background-image 1.2s ease-in-out;
+}
+.hero-overlay { position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(to right, rgba(0,0,0,0.95) 30%, rgba(0,0,0,0.4)); z-index:-1; }
+.hero-content { max-width: 650px; }
+.hero-content h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 15px; line-height: 1.1; }
+.hero-content h2 { font-size: 1.8rem; color: var(--gold-accent); margin-bottom: 25px; height: 40px; }
+.hero-content p { color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; margin-bottom: 35px; }
+.hero-actions { display: flex; gap: 20px; }
+.floating-badge {
+    position: absolute; bottom: 50px; right: 5%; background: var(--bg-surface);
+    border: 1px solid var(--primary-color); padding: 15px 25px; border-radius: 8px;
+    display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 25px rgba(255,107,0,0.2);
+}
+.floating-badge i { color: var(--gold-accent); font-size: 1.3rem; }
+
+/* Internal Banner Configuration */
+.internal-hero {
+    padding: 140px 0 60px; text-align: center; background-size: cover; background-position: center;
+    border-bottom: 1px solid var(--border-color);
+}
+.internal-hero h1 { font-size: 2.8rem; margin-bottom: 10px; }
+.internal-hero p { color: var(--text-muted); }
+
+/* ==========================================================================
+   PREMIUM BUTTON MODULE SYSTEM
+   ========================================================================== */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 30px; font-weight: 600; font-size: 0.9rem; border-radius: 4px;
+    cursor: pointer; text-decoration: none; border: none; position: relative; overflow: hidden;
+}
+.btn-primary { background: var(--primary-color); color: #fff; }
+.btn-outline { background: transparent; border: 2px solid var(--primary-color); color: #fff; }
+.btn-full { width: 100%; display: flex; }
+.ripple {
+    position: absolute; background: rgba(255,255,255,0.4); border-radius: 50%;
+    transform: scale(0); animation: ripple-effect 0.6s linear; pointer-events: none;
+}
+@keyframes ripple-effect { to { transform: scale(4); opacity: 0; } }
+
+/* ==========================================================================
+   GRID MATRIX AND DATA VISUAL INTERFACE CARDS
+   ========================================================================== */
+.section-title { text-align: center; margin: 80px 0 40px; }
+.section-title h2 { font-size: 2.3rem; margin-bottom: 10px; }
+.section-title p { color: var(--text-muted); }
+.accent-text { color: var(--primary-color); }
+.text-glow { text-shadow: 0 0 15px rgba(255,107,0,0.6); }
+
+.menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px; margin-bottom: 8px;
+}
+.food-card {
+    background: var(--bg-surface); border: 1px solid var(--border-color);
+    border-radius: 8px; overflow: hidden; position: relative; display: flex;
+    flex-direction: column; transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.food-card:hover { border-color: var(--primary-color); }
+.card-img-holder { height: 220px; position: relative; overflow: hidden; }
+.card-img-holder img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.food-card:hover .card-img-holder img { transform: scale(1.06); }
+.card-meta-overlay {
+    position: absolute; top: 15px; right: 15px; display: flex; flex-direction: column; gap: 8px;
+}
+.meta-circle-btn {
+    width: 38px; height: 38px; background: rgba(0,0,0,0.7); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; border: none; color: #fff; cursor: pointer;
+}
+.meta-circle-btn.liked i { color: #ff3b30; }
+.card-details { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
+.card-header-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.card-header-row h3 { font-size: 1.2rem; font-weight: 600; }
+.card-price { color: var(--primary-color); font-weight: 700; font-size: 1.2rem; }
+.card-details p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; margin-bottom: 15px; }
+.card-footer-row { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.card-rating-badge { color: var(--gold-accent); font-size: 0.85rem; }
+.card-qty-selector { display: flex; align-items: center; background: var(--bg-deep); border-radius: 4px; border: 1px solid var(--border-color); }
+.card-qty-selector button { width: 30px; height: 30px; background: transparent; border: none; color:#fff; cursor:pointer; }
+.card-qty-selector span { width: 25px; text-align: center; font-size: 0.85rem; }
+
+/* ==========================================================================
+   COUNTERS AND TIMELINES INTERFACES
+   ========================================================================== */
+.counters-section { background: var(--bg-surface); padding: 60px 0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+.counters-container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; }
+.counter-box { text-align: center; flex: 1; min-width: 200px; }
+.counter-box h3 { font-size: 2.5rem; color: var(--primary-color); font-weight: 700; margin-bottom: 5px; }
+.counter-box p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* ==========================================================================
+   MENU MANAGEMENT CONTROLS DESIGN
+   ========================================================================== */
+.menu-control-panel { margin-top: 50px; display: flex; flex-direction: column; gap: 20px; }
+.search-sort-row { display: flex; gap: 20px; }
+.search-box-wrapper, .sort-box-wrapper { position: relative; flex: 1; }
+.search-box-wrapper i, .sort-box-wrapper i { position: absolute; left: 15px; top:50%; transform: translateY(-50%); color: var(--text-muted); }
+.search-box-wrapper input, .sort-box-wrapper select {
+    width: 100%; padding: 12px 15px 12px 45px; background: var(--bg-surface);
+    border: 1px solid var(--border-color); border-radius: 6px; color:#fff; outline:none;
+}
+.filter-btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
+.filter-btn {
+    padding: 10px 22px; border-radius: 30px; border: 1px solid var(--border-color);
+    background: transparent; color: var(--text-muted); cursor: pointer; transition: all 0.3s ease;
+}
+.filter-btn.active, .filter-btn:hover { background: var(--primary-color); color: #fff; border-color: var(--primary-color); }
+
+/* ==========================================================================
+   MODAL WINDOW DIALOG SYSTEMS
+   ========================================================================== */
+.modal-overlay {
+    position: fixed; top:0; left:0; width:100vw; height:100vh; background: rgba(0,0,0,0.85);
+    z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-content { position: relative; max-width: 600px; width: 100%; }
+.modal-close-btn { position: absolute; top: 15px; right: 20px; font-size: 2rem; background: transparent; border: none; color:#fff; cursor: pointer; }
+.preview-modal-card { display: flex; flex-direction: column; gap: 20px; }
+.alert-modal-card { text-align: center; padding: 50px 40px; max-width: 450px; }
+.success-badge { font-size: 4rem; color: #34c759; margin-bottom: 20px; }
+.receipt-zone { background: var(--bg-deep); padding: 15px; border-radius: 6px; text-align: left; margin: 20px 0; font-size: 0.9rem; border: 1px dashed var(--border-color); line-height: 1.6;}
+
+/* ==========================================================================
+   GALLERY PAGE MASONRY DESIGN MATRIX
+   ========================================================================== */
+.gallery-controls { margin-top: 50px; margin-bottom: 30px; display: flex; justify-content: center; }
+.masonry-grid { column-count: 3; column-gap: 20px; width: 100%; margin-bottom: 60px; }
+.masonry-item { break-inside: avoid; margin-bottom: 20px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); cursor: pointer; position: relative; }
+.masonry-item img { width: 100%; height: auto; display: block; transition: transform 0.4s ease; }
+.masonry-item:hover img { transform: scale(1.05); }
+.masonry-overlay { position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
+.masonry-item:hover .masonry-overlay { opacity: 1; }
+.lightbox-content { max-width: 800px; text-align: center; }
+.lightbox-content img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 4px; }
+
+/* ==========================================================================
+   FORMS VALIDATIONS AND ABOUT SUB-PANELS
+   ========================================================================== */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 60px; align-items: center; margin-bottom: 8px;}
+.about-img-frame { border-radius: 8px; overflow: hidden; height: 400px; border: 1px solid var(--border-color); }
+.about-img-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+.booking-layout-wrapper, .contact-layout-grid { display: grid; grid-template-columns: 65% 35%; gap: 40px; margin-top: 50px; margin-bottom: 80px;}
+.modern-form { display: flex; flex-direction: column; gap: 22px; }
+.form-row { display: flex; gap: 20px; }
+.input-container { position: relative; display: flex; flex-direction: column; width: 100%; }
+.input-container label { font-size: 0.8rem; text-transform: uppercase; margin-bottom: 8px; color: var(--text-muted); letter-spacing: 0.5px; }
+.animated-input { padding: 12px 16px; background: var(--bg-deep); border: 1px solid var(--border-color); border-radius: 6px; color: #fff; outline: none; font-size: 0.95rem; transition: border-color 0.3s ease; }
+.animated-input:focus { border-color: var(--primary-color); }
+.validation-msg { font-size: 0.75rem; color: #ff3b30; position: absolute; bottom: -16px; left: 2px; display: none; }
+.input-container.error .animated-input { border-color: #ff3b30; }
+.input-container.error .validation-msg { display: block; }
+
+.booking-summary-panel { display: flex; flex-direction: column; line-height: 1.8; }
+.booking-summary-panel h3 { color: var(--gold-accent); }
+
+.contact-details-panel { display: flex; flex-direction: column; gap: 20px; }
+.details-card p { margin-top: 15px; }
+.hover-gold:hover { color: var(--gold-accent); cursor: pointer; }
+
+/* ==========================================================================
+   CART SYSTEM OPERATIONS WORKSPACE DESIGN
+   ========================================================================== */
+.cart-page-layout { display: grid; grid-template-columns: 65% 35%; gap: 40px; margin: 60px 0; }
+.cart-items-column { display: flex; flex-direction: column; gap: 20px; }
+.cart-page-item { display: flex; align-items: center; background: var(--bg-surface); border: 1px solid var(--border-color); padding: 15px; border-radius: 8px; gap: 20px; }
+.cart-page-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 6px; }
+.cart-item-info-row { flex: 1; display: flex; justify-content: space-between; align-items: center; }
+.cart-item-title-pane h4 { font-size: 1.1rem; margin-bottom: 5px; }
+.cart-item-title-pane p { color: var(--primary-color); font-weight: 600; }
+.cart-action-btn-trash { background: transparent; border: none; color: #ff3b30; font-size: 1.1rem; cursor: pointer; padding: 10px; }
+.pricing-card { display: flex; flex-direction: column; gap: 15px; }
+.pricing-line { display: flex; justify-content: space-between; font-size: 0.95rem; color: var(--text-muted); }
+.pricing-line.grand-total { font-size: 1.3rem; font-weight: 700; color: #fff; }
+.pricing-line.grand-total span:last-child { color: var(--primary-color); }
+.empty-cart-view { grid-column: 1/-1; text-align: center; padding: 60px; color: var(--text-muted); }
+
+/* ==========================================================================
+   TESTIMONIAL CAROUSEL ENGINE LAYOUT
+   ========================================================================== */
+.carousel-section { margin-top: 60px; }
+.slider-viewport { position: relative; overflow: hidden; padding: 40px; width: 100%; max-width: 800px; margin: 0 auto 50px; }
+.slider-track { display: flex; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); }
+.slider-node { min-width: 100%; text-align: center; padding: 0 20px; }
+.slider-node p { font-style: italic; font-size: 1.2rem; line-height: 1.6; margin-bottom: 20px; }
+.slider-node h4 { color: var(--primary-color); font-size: 1.05rem; }
+.slider-nav-arrows { display: flex; justify-content: center; gap: 40px; margin-top: 25px; }
+.arrow-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-color); background: transparent; color:#fff; cursor: pointer; transition: background 0.3s ease; }
+.arrow-btn:hover { background: var(--primary-color); border-color: var(--primary-color); }
+
+/* ==========================================================================
+   FOOTER INTERFACES
+   ========================================================================== */
+.main-footer { background: #0a0a0c; border-top: 1px solid var(--border-color); padding: 60px 0 30px; margin-top: auto;}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.footer-grid h3 { font-size: 1.5rem; margin-bottom: 15px; }
+.footer-grid h3 span { color: var(--primary-color); }
+.footer-grid h4 { margin-bottom: 15px; color: var(--gold-accent); }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; }
+.footer-links a:hover { color: var(--primary-color); }
+.footer-grid p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+.footer-bottom { border-top: 1px solid var(--border-color); padding-top: 25px; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
+
+/* ==========================================================================
+   DOM REVEAL ANIMATIONS CLASS TARGETS
+   ========================================================================== */
+.js-reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.js-reveal.revealed { opacity: 1; transform: translateY(0); }
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT RESPONSIVE GRIDS MEDIA LAYOUT OVERRIDES
+   ========================================================================== */
+@media screen and (max-width: 992px) {
+    .about-grid, .booking-layout-wrapper, .contact-layout-grid, .cart-page-layout { grid-template-columns: 1fr; gap: 40px; }
+    .masonry-grid { column-count: 2; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media screen and (max-width: 768px) {
+    .nav-links {
+        position: fixed; top: 80px; left: -100%; width: 100%; height: calc(100vh - 80px);
+        background: var(--bg-deep); flex-direction: column; padding-top: 50px;
+        transition: left 0.4s cubic-bezier(0.1, 0.9, 0.2, 1); border-top: 1px solid var(--border-color);
+    }
+    .nav-links.mobile-nav-active { left: 0; }
+    .burger { display: block; }
+    .burger.toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+    .burger.toggle .line2 { opacity: 0; }
+    .burger.toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+    .hero-content h1 { font-size: 2.5rem; }
+    .counters-container { justify-content: center; }
+    .counter-box { min-width: 45%; }
+    .form-row { flex-direction: column; gap: 22px; }
+    .masonry-grid { column-count: 1; }
+    .cart-page-item { flex-direction: column; text-align: center; }
+    .cart-item-info-row { flex-direction: column; gap: 15px; }
+    .footer-grid { grid-template-columns: 1fr; }
+}

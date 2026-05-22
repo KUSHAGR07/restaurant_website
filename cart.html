@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hungry Hub | Cart Processing</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-page="cart">
+    <div id="scroll-progress" class="scroll-progress"></div>
+    <div id="notification-container" class="notification-container"></div>
+    <canvas id="ambient-canvas"></canvas>
+
+    <header class="main-header" id="main-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">HUNGRY<span>HUB</span></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="booking.html" class="nav-link">Reservation</a></li>
+                <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="cart.html" class="nav-link active id-cart-nav"><i class="fas fa-shopping-bag"></i><span class="cart-badge" id="cart-badge">0</span></a></li>
+            </ul>
+            <div class="burger" id="burger-menu"><div class="line1"></div><div class="line2"></div><div class="line3"></div></div>
+        </nav>
+    </header>
+
+    <section class="internal-hero" style="background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80');">
+        <h1>Your Selected Selections</h1>
+        <p>Review computational pricing analytics prior to secure checkout transmittal.</p>
+    </section>
+
+    <section class="cart-workspace-section container js-reveal">
+        <div class="cart-page-layout">
+            <div class="cart-items-column" id="cart-items-page-target"></div>
+            <div class="cart-summary-column">
+                <div class="glass-card pricing-card">
+                    <h3>Financial Breakdown</h3>
+                    <hr style="border-color:var(--border-color); margin:15px 0;">
+                    <div class="pricing-line"><span>Subtotal:</span><span id="price-subtotal">$0.00</span></div>
+                    <div class="pricing-line"><span>Tax Variables (10%):</span><span id="price-tax">$0.00</span></div>
+                    <div class="pricing-line"><span>Premium Courier Fee:</span><span id="price-delivery">$0.00</span></div>
+                    <hr style="border-color:var(--border-color); margin:15px 0;">
+                    <div class="pricing-line grand-total"><span>Grand Total:</span><span id="price-grand">$0.00</span></div>
+                    <button class="btn btn-primary btn-full ripple-trigger" style="margin-top:20px;" id="checkout-action-btn">Transmit Final Order</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="checkout-success-modal">
+        <div class="modal-content glass-card alert-modal-card">
+            <i class="fas fa-concierge-bell success-badge"></i>
+            <h2>Order Transmitted!</h2>
+            <p>Our executive chefs have accepted your dispatch request. Preparation transitions are commencing immediately.</p>
+            <button class="btn btn-primary" id="checkout-modal-close">Return To Home</button>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Hungry Hub. Engineered with premium Vanilla JavaScript specifications. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

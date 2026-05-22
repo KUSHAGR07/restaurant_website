@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hungry Hub | Operational Inquiries</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-page="contact">
+    <div id="scroll-progress" class="scroll-progress"></div>
+    <div id="notification-container" class="notification-container"></div>
+    <canvas id="ambient-canvas"></canvas>
+
+    <header class="main-header" id="main-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">HUNGRY<span>HUB</span></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="booking.html" class="nav-link">Reservation</a></li>
+                <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                <li><a href="cart.html" class="nav-link id-cart-nav"><i class="fas fa-shopping-bag"></i><span class="cart-badge" id="cart-badge">0</span></a></li>
+            </ul>
+            <div class="burger" id="burger-menu"><div class="line1"></div><div class="line2"></div><div class="line3"></div></div>
+        </nav>
+    </header>
+
+    <section class="internal-hero" style="background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80');">
+        <h1>Connect With Us</h1>
+        <p>Inquiries regarding private banquets, cellars, or organizational partnership paths.</p>
+    </section>
+
+    <section class="contact-section container js-reveal">
+        <div class="contact-layout-grid">
+            <form id="contact-message-form" class="glass-card modern-form" novalidate>
+                <div class="input-container">
+                    <label for="contact-name">Name Frame</label>
+                    <input type="text" id="contact-name" class="animated-input" placeholder="Your Name">
+                    <span class="validation-msg" id="msg-contact-name">Field cannot remain empty</span>
+                </div>
+                <div class="input-container">
+                    <label for="contact-email">Email Frame</label>
+                    <input type="email" id="contact-email" class="animated-input" placeholder="name@domain.com">
+                    <span class="validation-msg" id="msg-contact-email">Valid email sequence mandatory</span>
+                </div>
+                <div class="input-container">
+                    <label for="contact-body">Message Payload</label>
+                    <textarea id="contact-body" class="animated-input" rows="5" placeholder="State operational scope details..."></textarea>
+                    <span class="validation-msg" id="msg-contact-body">Minimum characters bound: 10</span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full ripple-trigger">Transmit Message Packet</button>
+            </form>
+
+            <div class="contact-details-panel">
+                <div class="glass-card details-card">
+                    <h4>Direct Channels</h4>
+                    <p><i class="fas fa-phone-alt accent-text"></i> +1 (555) 902-1188</p>
+                    <p><i class="fas fa-envelope accent-text"></i> concierge@hungryhub.com</p>
+                    <div class="social-row" style="margin-top:15px; font-size:1.3rem; gap:15px; display:flex;">
+                        <i class="fab fa-instagram hover-gold"></i>
+                        <i class="fab fa-facebook hover-gold"></i>
+                        <i class="fab fa-twitter hover-gold"></i>
+                    </div>
+                </div>
+                <div class="map-wrapper glass-card">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.617540212557!2d-73.98685368459392!3d40.74844047932828!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1650000000000!5m2!1sen!2sus" width="100%" height="200" style="border:0; border-radius:8px; filter: grayscale(1) invert(1);" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Hungry Hub. Engineered with premium Vanilla JavaScript specifications. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
